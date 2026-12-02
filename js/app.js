@@ -1,6 +1,8 @@
 // Sections shown above the clinical topics. Add new tools here.
 const TOOLS = [
   { id: "obs-history-dating", title: "Obstetric History & Dating Tool", url: "Obstetric history and dating tool.html" },
+  { id: "quick-obs-tool", title: "Quick Obs Tool", url: "quickobstool.html" },
+  { id: "survival-guide", title: "Survival Guide", url: "survivalguide.html" },
 ];
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const TOPICS = window.TOPICS || [];
@@ -52,3 +54,4 @@ q.oninput=()=>buildNav(q.value);
 document.getElementById("menu").onclick=()=>side.classList.toggle("open");
 addEventListener("hashchange",show);
 buildNav(); show();
+

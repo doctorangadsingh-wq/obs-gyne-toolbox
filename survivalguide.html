@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obs &amp; Gynae Clinical Survival Guide — The Rosie &amp; Addenbrooke's (CUH)</title>
+  <style>
+    /* ===================================================================== */
+    /* NHS CLINICAL DESIGN SYSTEM — PURE CSS (NO EXTERNAL DEPENDENCIES)      */
+    /* ===================================================================== */
+    :root {
+      --nhs-blue: #005EB8;
+      --nhs-navy: #003087;
+      --nhs-blue-light: #E8F1FA;
+      --nhs-blue-border: #B8D4F0;
+      --nhs-red: #DA291C;
+      --nhs-red-dark: #9E1B12;
+      --nhs-red-bg: #FEF2F2;
+      --nhs-red-border: #FECACA;
+      --nhs-amber: #FFB81C;
+      --nhs-amber-dark: #B45309;
+      --nhs-amber-bg: #FFFBEB;
+      --nhs-amber-border: #FDE68A;
+      --nhs-green: #007F3B;
+      --nhs-green-bg: #ECFDF5;
+      --nhs-green-border: #A7F3D0;
+      --nhs-purple: #5B21B6;
+      --nhs-purple-bg: #F5F3FF;
+      --nhs-purple-border: #DDD6FE;
+      --bg-page: #F0F4F5;
+      --bg-card: #FFFFFF;
+      --text-main: #212B32;
+      --text-muted: #4C6272;
+      --border: #D8DDE0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(0, 48, 135, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 48, 135, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--nhs-blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: var(--nhs-navy);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: #EEF2F6;
+      color: var(--nhs-navy);
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===================================================================== */
+    /* TOP STICKY EMERGENCY BANNER                                           */
+    /* ===================================================================== */
+    .emergency-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nhs-red);
+      color: #FFFFFF;
+      padding: 10px 0;
+      box-shadow: 0 2px 8px rgba(218, 41, 28, 0.35);
+    }
+
+    .emergency-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+
+    .emergency-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .pulse-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); }
+      70% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+
+    .emergency-tel {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--nhs-red);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin: 0 4px;
+      text-decoration: none;
+    }
+
+    .emergency-tel:hover {
+      background: #FEE2E2;
+      color: var(--nhs-red-dark);
+      text-decoration: none;
+    }
+
+    .emergency-sub {
+      color: #FEE2E2;
+      font-weight: 400;
+    }
+
+    .btn-copy-emergency {
+      background: rgba(0, 0, 0, 0.22);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-copy-emergency:hover {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    /* ===================================================================== */
+    /* HEADER & LIVE SEARCH BAR                                              */
+    /* ===================================================================== */
+    .site-header {
+      background: linear-gradient(135deg, var(--nhs-navy) 0%, #00449E 55%, var(--nhs-blue) 100%);
+      color: #FFFFFF;
+      padding: 26px 0 24px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #E0F2FE;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .site-subtitle {
+      margin: 6px 0 0;
+      color: #DBEAFE;
+      font-size: 0.95rem;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .search-wrap {
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 86px 13px 42px;
+      border-radius: 11px;
+      border: 2px solid transparent;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--nhs-amber);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748B;
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #E2E8F0;
+      color: #334155;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear-search:hover {
+      background: #CBD5E1;
+    }
+
+    .search-status {
+      margin: 8px 0 0;
+      font-size: 0.82rem;
+      color: #E0F2FE;
+      font-weight: 600;
+    }
+
+    /* ===================================================================== */
+    /* STICKY HORIZONTAL NAVIGATION BAR                                      */
+    /* ===================================================================== */
+    .sticky-nav {
+      position: sticky;
+      top: 42px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: #EEF2F6;
+      color: var(--nhs-blue);
+      text-decoration: none;
+    }
+
+    .nav-tab.active {
+      background: var(--nhs-blue-light);
+      color: var(--nhs-navy);
+    }
+
+    /* ===================================================================== */
+    /* MAIN CONTENT & SECTIONS                                               */
+    /* ===================================================================== */
+    main {
+      padding: 28px 0 64px;
+    }
+
+    .guide-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 108px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--nhs-blue);
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      font-weight: 800;
+      color: var(--nhs-navy);
+      letter-spacing: -0.015em;
+    }
+
+    .sub-heading {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--nhs-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* GRIDS, CARDS, BADGES, CALLOUTS                                        */
+    /* ===================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3, .card h4 {
+      margin: 0 0 8px;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card p:last-child, .card ul:last-child, .card ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul, .card ol {
+      margin: 6px 0 8px;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--nhs-blue-light); color: var(--nhs-navy); border: 1px solid var(--nhs-blue-border); }
+    .badge-green { background: var(--nhs-green-bg); color: var(--nhs-green); border: 1px solid var(--nhs-green-border); }
+    .badge-amber { background: var(--nhs-amber-bg); color: var(--nhs-amber-dark); border: 1px solid var(--nhs-amber-border); }
+    .badge-red { background: var(--nhs-red-bg); color: var(--nhs-red); border: 1px solid var(--nhs-red-border); }
+    .badge-purple { background: var(--nhs-purple-bg); color: var(--nhs-purple); border: 1px solid var(--nhs-purple-border); }
+
+    .time-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--nhs-blue-light);
+      color: var(--nhs-navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .time-pill.evening { background: #EEF2FF; color: #3730A3; }
+    .time-pill.amber { background: var(--nhs-amber-bg); color: var(--nhs-amber-dark); border: 1px solid var(--nhs-amber-border); }
+    .time-pill.weekend { background: #F0FDFA; color: #115E59; border: 1px solid #99F6E4; }
+
+    .timeline-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left-width: 5px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .callout-blue { background: var(--nhs-blue-light); border-color: var(--nhs-blue-border); border-left-color: var(--nhs-blue); }
+    .callout-amber { background: var(--nhs-amber-bg); border-color: var(--nhs-amber-border); border-left-color: var(--nhs-amber); }
+    .callout-red { background: var(--nhs-red-bg); border-color: var(--nhs-red-border); border-left-color: var(--nhs-red); }
+    .callout-green { background: var(--nhs-green-bg); border-color: var(--nhs-green-border); border-left-color: var(--nhs-green); }
+
+    .callout-title {
+      font-weight: 800;
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    /* Segmented Toggle */
+    .toggle-group {
+      display: inline-flex;
+      background: #DCE3E8;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: #FFFFFF;
+      color: var(--nhs-navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Copy Buttons */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #EEF2F6;
+      color: var(--nhs-navy);
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s;
+      margin-left: 4px;
+    }
+
+    .copy-btn:hover {
+      background: var(--nhs-blue-light);
+      border-color: var(--nhs-blue);
+    }
+
+    .copy-btn.copied {
+      background: var(--nhs-green);
+      color: #FFFFFF;
+      border-color: var(--nhs-green);
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--nhs-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    .link-btn:hover {
+      background: var(--nhs-navy);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: #E8EEF2;
+      color: var(--nhs-navy);
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #E8EEF2;
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    tbody tr.row-emergency {
+      background: var(--nhs-red-bg);
+    }
+
+    tbody tr.row-emergency:hover {
+      background: #FEE2E2;
+    }
+
+    /* Collapsible Details */
+    details.clinical-details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    details.clinical-details summary {
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--nhs-navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FAFCFD;
+    }
+
+    details.clinical-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.clinical-details summary::after {
+      content: "▸";
+      font-size: 1rem;
+      color: var(--nhs-blue);
+      transition: transform 0.2s;
+    }
+
+    details.clinical-details[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    details.clinical-details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .details-body {
+      padding: 16px 18px;
+    }
+
+    /* Emergency Split Columns */
+    .emg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .emg-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .emg-box h5 {
+      margin: 0 0 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--nhs-blue);
+    }
+
+    .emg-box.mgmt h5 {
+      color: var(--nhs-green);
+    }
+
+    /* Step List */
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--nhs-blue);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* Floating Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 45;
+      background: var(--nhs-navy);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--nhs-blue);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================================================================== */
+    /* PRINT STYLES                                                          */
+    /* ===================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 10pt;
+      }
+      .no-print, .sticky-nav, .search-wrap, .btn-print, .copy-btn, .btn-copy-emergency, .back-to-top, .toast, .toggle-group {
+        display: none !important;
+      }
+      .emergency-banner {
+        position: static;
+        background: #FFFFFF;
+        color: #000000;
+        border: 2px solid #000000;
+        box-shadow: none;
+      }
+      .emergency-tel, .emergency-sub {
+        color: #000000;
+      }
+      .site-header {
+        background: #FFFFFF;
+        color: #000000;
+        border-bottom: 2px solid #000000;
+        padding: 12px 0;
+      }
+      .site-subtitle, .header-badge {
+        color: #333333;
+      }
+      .card, .callout, .table-wrap, details.clinical-details {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .schedule-group {
+        display: block !important;
+      }
+      details.clinical-details {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sticky-nav {
+        top: 64px;
+      }
+      .guide-section {
+        scroll-margin-top: 128px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY EMERGENCY BANNER                                           -->
+  <!-- ===================================================================== -->
+  <div class="emergency-banner" role="alert">
+    <div class="container emergency-inner">
+      <div class="emergency-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <strong>EMERGENCY CRASH / OBSTETRIC COLLAPSE:</strong>
+          <a href="tel:2222" class="emergency-tel">2222</a>
+          <span class="emergency-sub">— Everyone MUST respond immediately, even when covering Gynae (near misses have occurred).</span>
+        </div>
+      </div>
+      <button type="button" class="btn-copy-emergency no-print" onclick="copyText('2222', this)">Copy 2222</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER & LIVE SEARCH BAR                                              -->
+  <!-- ===================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="header-badge">Cambridge University Hospitals NHS Foundation Trust • Aug 2026</div>
+          <h1>Obs &amp; Gynae Clinical Survival Guide</h1>
+          <p class="site-subtitle">The Rosie Hospital &amp; Addenbrooke's (CUH) • Complete Resident Doctor &amp; SHO Handbook</p>
+        </div>
+        <button type="button" class="btn-print no-print" onclick="printGuide()">🖨️ Print Guide</button>
+      </div>
+
+      <div class="search-wrap no-print">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search wards, handovers, TTOs, lochia, gynae emergencies, Epic codes, contacts..."
+          aria-label="Live search clinical survival guide"
+        />
+        <button id="clearSearchBtn" type="button" class="btn-clear-search hidden" onclick="clearSearch()">Clear</button>
+      </div>
+      <p id="searchStatus" class="search-status hidden no-print"></p>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY QUICK-JUMP NAVIGATION BAR (9 SECTIONS)                         -->
+  <!-- ===================================================================== -->
+  <nav class="sticky-nav no-print" aria-label="Section quick jump">
+    <div class="container">
+      <div class="nav-scroll">
+        <a href="#sec-schedule" data-nav="sec-schedule" class="nav-tab active">1. Schedule &amp; Shifts</a>
+        <a href="#sec-wards" data-nav="sec-wards" class="nav-tab">2. Wards &amp; Locations</a>
+        <a href="#sec-daphne" data-nav="sec-daphne" class="nav-tab">3. Daphne &amp; Gynae-Onc</a>
+        <a href="#sec-lmw" data-nav="sec-lmw" class="nav-tab">4. Lady Mary (Postnatal)</a>
+        <a href="#sec-emergencies" data-nav="sec-emergencies" class="nav-tab">5. Gynae Emergencies</a>
+        <a href="#sec-epic" data-nav="sec-epic" class="nav-tab">6. Epic &amp; Systems</a>
+        <a href="#sec-rotas" data-nav="sec-rotas" class="nav-tab">7. Rotas &amp; Study Leave</a>
+        <a href="#sec-training" data-nav="sec-training" class="nav-tab">8. Training &amp; MDTs</a>
+        <a href="#sec-directory" data-nav="sec-directory" class="nav-tab">9. Key Directory</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="container">
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="empty-state hidden">
+      <h3 style="margin:0 0 6px; color:var(--nhs-navy);">No matching clinical items found</h3>
+      <p style="margin:0 0 14px; color:var(--text-muted); font-size:0.9rem;">Try searching for a ward, condition, SmartPhrase, Epic code, or contact name.</p>
+      <button type="button" class="link-btn" style="border:none; cursor:pointer;" onclick="clearSearch()">Reset Search</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: DAILY SCHEDULE, HANDOVERS & SHIFT PATTERNS               -->
+    <!-- =================================================================== -->
+    <section id="sec-schedule" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 1 • What, When &amp; How</span>
+          <h2 class="section-title">Daily Schedule, Handovers &amp; Shift Patterns</h2>
+        </div>
+        <div class="toggle-group no-print" role="group" aria-label="Filter schedule by day">
+          <button type="button" id="tog-all" class="toggle-btn active" onclick="setScheduleFilter('all')">All</button>
+          <button type="button" id="tog-weekdays" class="toggle-btn" onclick="setScheduleFilter('weekdays')">Weekdays</button>
+          <button type="button" id="tog-weekends" class="toggle-btn" onclick="setScheduleFilter('weekends')">Weekends</button>
+        </div>
+      </div>
+
+      <!-- Weekdays -->
+      <div id="sched-weekdays" class="schedule-group">
+        <div class="sub-heading"><span class="badge badge-blue">Weekdays</span> Daily Routines &amp; Handovers</div>
+        <div class="grid-2">
+          <div class="card timeline-card searchable">
+            <span class="time-pill">07:30</span>
+            <div>
+              <h4>ATC Day Surgery Unit (DSU) Pre-Op</h4>
+              <p>Pre-op patient reviews meet at ATC DSU (even if going to Main Theatres) prior to the <strong>08:00</strong> theatre team brief.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill">08:00</span>
+            <div>
+              <h4>Gynaecology Handover</h4>
+              <p>Morning Gynaecology handover on <strong>Daphne Ward</strong>.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill">08:00–10:00</span>
+            <div>
+              <h4>Consultant &amp; Senior Reg Ward Rounds</h4>
+              <p>Consultant- and senior registrar-led ward rounds on <strong>Daphne Ward</strong> (gynaecology) and <strong>Sara Ward</strong> (antenatal — 3 obstetric teams).</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill">08:15–08:30</span>
+            <div>
+              <h4>Gynae Post-Take &amp; Ward Rounds</h4>
+              <p>Gynae on-call team joins post-take ward round with on-call consultant immediately after handover. Daphne Ward SHO also joins gynae WRs (multiple may run at once).</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill">08:30</span>
+            <div>
+              <h4>Obstetric Handover &amp; LMW Board Review</h4>
+              <p>Obstetric handover on <strong>Delivery Unit (DU)</strong>; <strong>Lady Mary Ward</strong> morning board review with Midwife-in-Charge.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill amber">17:30</span>
+            <div>
+              <h4>Mini-Obstetric Handover</h4>
+              <p>Mini-obstetric handover on <strong>Delivery Unit (DU)</strong>.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill evening">20:00 / 20:15</span>
+            <div>
+              <h4>Evening Handovers (Gynae &amp; Obs)</h4>
+              <p>Starts with Gynaecology on <strong>Daphne Ward (20:00)</strong>, moving to Obstetrics on <strong>Delivery Unit (20:15)</strong> — whole team attends both.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekends -->
+      <div id="sched-weekends" class="schedule-group">
+        <div class="sub-heading"><span class="badge badge-green">Weekends</span> Daily Routines &amp; Handovers</div>
+        <div class="grid-2">
+          <div class="card timeline-card searchable">
+            <span class="time-pill weekend">08:30</span>
+            <div>
+              <h4>Obstetric Handover</h4>
+              <p>Obstetric handover on <strong>Delivery Unit (DU)</strong>.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill weekend">09:00</span>
+            <div>
+              <h4>Gynaecology Handover</h4>
+              <p>Gynaecology handover on <strong>Daphne Ward</strong>.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill amber">17:30</span>
+            <div>
+              <h4>Mini-Obstetric Handover</h4>
+              <p>Mini-obstetric handover on <strong>Delivery Unit (DU)</strong>.</p>
+            </div>
+          </div>
+          <div class="card timeline-card searchable">
+            <span class="time-pill evening">20:00 / 20:15</span>
+            <div>
+              <h4>Evening Handovers</h4>
+              <p>Evening handovers on <strong>Daphne Ward (20:00)</strong> and <strong>Delivery Unit (20:15)</strong> — whole team attends both.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Responsibilities & Workflow Tips -->
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="callout callout-blue searchable" style="margin:0;">
+          <div class="callout-title">Daily Patient Check</div>
+          Check your team's patients on the ward at least once daily (ideally first thing in the morning) to ensure they are seen and jobs are done.
+        </div>
+        <div class="callout callout-green searchable" style="margin:0;">
+          <div class="callout-title">Practical Workflow Tip</div>
+          Request bloods, scans, and specialty referrals early in the morning so the bulk of ward tasks wrap up before lunch.
+        </div>
+        <div class="callout callout-amber searchable" style="margin:0;">
+          <div class="callout-title">Escalation &amp; Specialty Rule</div>
+          Every day a consultant covers LMW / Clinic 23 / Daphne. <strong>Do NOT contact other specialties</strong> for an opinion without discussing with senior registrar/consultant first.
+        </div>
+      </div>
+
+      <!-- SHO Shift Timings Table -->
+      <div class="sub-heading">SHO Shift Timings</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Shift Type</th>
+              <th>Timings</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="searchable"><td><strong>Gynae On-Call (Weekday)</strong></td><td><code>08:00–20:00</code></td><td>12 hrs</td></tr>
+            <tr class="searchable"><td><strong>Gynae On-Call (Weekend)</strong></td><td><code>08:15–20:15</code></td><td>12 hrs</td></tr>
+            <tr class="searchable"><td><strong>NWD / Standard Day</strong></td><td><code>08:00–18:00</code></td><td>10 hrs</td></tr>
+            <tr class="searchable"><td><strong>Delivery Unit</strong></td><td><code>08:30–20:30</code></td><td>12 hrs</td></tr>
+            <tr class="searchable"><td><strong>Night Shift</strong></td><td><code>20:00–09:00</code></td><td>13 hrs</td></tr>
+            <tr class="searchable"><td><strong>Caesarean Section Theatre</strong></td><td><code>08:00–18:00</code></td><td>10 hrs</td></tr>
+            <tr class="searchable"><td><strong>Maternity Triage &amp; Sara Ward</strong></td><td><code>09:00–19:00</code></td><td>10 hrs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: CLINICAL AREAS, LOCATIONS & GYNAE-ONC TEAM               -->
+    <!-- =================================================================== -->
+    <section id="sec-wards" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 2 • Where &amp; Who</span>
+          <h2 class="section-title">Clinical Areas, Locations &amp; Gynae-Onc Team</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card searchable">
+          <div class="card-head"><h3>Daphne Ward</h3><span class="badge badge-blue">Level 1, Rosie</span></div>
+          <p>Main gynaecology surgical inpatient ward (benign gynae, gynae-oncology, urogynae, repromedicine, acute/early pregnancy) + Day Unit (MTOP &amp; manual vacuum aspiration / MMM). Named consultant initials on office board; outliers listed on right-hand side.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Lady Mary Ward (LMW)</h3><span class="badge badge-blue">Postnatal</span></div>
+          <p>Postnatal ward — primarily SHO-led collaborating with midwives; consultant available ~2 hrs most weekday mornings.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Sara Ward</h3><span class="badge badge-blue">Antenatal</span></div>
+          <p>Antenatal inpatient ward (3 obstetric teams; IOL, hypertensive disorders, threatened preterm labour, antepartum complications; 08:00 daily WRs).</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Delivery Unit (DU)</h3><span class="badge badge-blue">Labour Ward</span></div>
+          <p>Consultant presence <strong>08:30–22:00</strong> daily and twice-daily consultant WRs. Assist in theatre, suturing, knot-tying, catheterisation, observe spinals/epidurals.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Clinic 23 (Maternity Triage)</h3><span class="badge badge-red">24/7 Emergency</span></div>
+          <p>24/7 A&amp;E for <strong>pregnancy-related complaints only</strong> (non-pregnancy trauma goes to A&amp;E). Discuss <strong>EVERY</strong> case with a senior.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Clinic 24 / EPAU</h3><span class="badge badge-green">Early Pregnancy</span></div>
+          <p>Early Pregnancy Assessment Unit &amp; emergency gynaecology (up to 12 weeks' gestation; miscarriage, ectopic). Consultant scanning most days (sonographer on Thu). Discuss all cases with on-call reg.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Clinic 21</h3><span class="badge badge-green">Ground Fl, Rosie</span></div>
+          <p>Outpatient gynaecology, Gynae-Oncology (Wed &amp; Fri AM 08:30), Colposcopy (most mornings 08:30), Hysteroscopy (most afternoons 13:30), Urogynae, Diabetes ANC.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Clinic 22</h3><span class="badge badge-green">Antenatal / ECV</span></div>
+          <p>Reg/consultant antenatal clinics (post-op complications, hypertension, obstetric cholestasis, birth plans, Perinatal Mental Health, Cardiac) and External Cephalic Versions (ECVs).</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Clinic 25</h3><span class="badge badge-green">Daphne Ward</span></div>
+          <p>Dedicated Coil Clinic located on Daphne Ward (specialist nurse Ana Corte-Real).</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Theatres &amp; DSU</h3><span class="badge badge-purple">ATC 31, 33, 34</span></div>
+          <p>Addenbrooke's Treatment Centre (ATC) Theatres 31, 33, 34 for elective gynae-oncology (Mon/Wed/Thu all day, Fri AM; occasionally Main Theatres). Pre-op review at ATC DSU at <strong>07:30</strong> (even if Main Theatres) before 08:00 team brief.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Gynaeoncology Corridor</h3><span class="badge badge-purple">Level 1, Rosie</span></div>
+          <p>Ground floor of The Rosie, Level 1 (walk towards Addenbrooke's; corridor on your left). Houses consultant, CNS, secretarial offices (1st room on right), and MDT room.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>FMSR</h3><span class="badge badge-purple">Teaching / MDT</span></div>
+          <p>Foundation / Medical Staffing Room — Tuesday lunchtime departmental teaching (13:00–14:00) &amp; Wed AM Maternal/Fetal Med MDT.</p>
+        </div>
+        <div class="card searchable">
+          <div class="card-head"><h3>Off-site &amp; Other Clinics</h3><span class="badge badge-amber">External / Main</span></div>
+          <p><strong>Ely Community Diagnostic Centre</strong> (Consultant Gynae-Onc every Thu); <strong>Specialist Vulval Clinics</strong> (bimonthly Thu AM); <strong>Oncology Clinics</strong> (Main Outpatients); <strong>Cambridge IVF</strong> (off-site, daily); <strong>Haemophilia Centre</strong> by concourse (Haematology clinic Mon PM).</p>
+        </div>
+      </div>
+
+      <!-- Gynaeoncology Consultants -->
+      <div class="sub-heading">Gynaeoncology Consultants &amp; Board Initials</div>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin:-6px 0 12px;">
+        <strong>Division B</strong> — Tertiary referral centre for Bedford, West Suffolk, Peterborough, Hinchingbrooke + CUH (also cover general gynae on-call).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Board Initials</th>
+              <th>Consultant</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="searchable"><td><code>HLB</code></td><td><strong>Dr Helen Bolton</strong></td><td>Clinical Lead &amp; Consultant Gynaeoncologist</td></tr>
+            <tr class="searchable"><td><code>KH</code></td><td><strong>Mr Krishnayan Haldar</strong></td><td>Consultant Gynaeoncologist</td></tr>
+            <tr class="searchable"><td><code>PJWB</code></td><td><strong>Mr Peter Baldwin</strong></td><td>Consultant Gynaeoncologist</td></tr>
+            <tr class="searchable"><td><code>PP</code></td><td><strong>Mr Pubudu Pathiraja</strong></td><td>Consultant Gynaeoncologist</td></tr>
+            <tr class="searchable"><td><code>AS</code></td><td><strong>Mr Aslam Shiraz</strong></td><td>Consultant Gynaeoncologist</td></tr>
+            <tr class="searchable"><td><code>CM</code></td><td><strong>Dr Ciara Mackenzie</strong></td><td>Consultant Gynaecologist (Unit Lead)</td></tr>
+            <tr class="searchable"><td><code>BC</code></td><td><strong>Dr Bidisha Chatterjee</strong></td><td>Consultant Gynaecologist (Unit Lead)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: DAPHNE WARD & GYNAE-ONCOLOGY CLINICAL GUIDE              -->
+    <!-- =================================================================== -->
+    <section id="sec-daphne" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 3 • Gynaecology Inpatients</span>
+          <h2 class="section-title">Daphne Ward &amp; Gynae-Oncology Clinical Guide</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>Ward Workflow &amp; Gynae-Onc Escalation</h3>
+          <ul>
+            <li><strong>Senior-led (08:00–10:00 WRs), SHO-driven daily jobs.</strong> Gynae Reg oversees Daphne Ward (emergency admissions, TOP, post-ops).</li>
+            <li><strong>13:00 Rule for Gynae-Onc Patients:</strong> If a gynae-oncology inpatient has NOT been seen by 1pm (13:00), message EpicChat <code>Gynaeoncology Team Doctors - Inpatient</code> <button type="button" class="copy-btn" onclick="copyText('Gynaeoncology Team Doctors - Inpatient', this)">Copy</button>. If unreachable (e.g. in theatre), ask on-call gynae registrar to review. In emergencies, contact on-call gynae reg +/- consultant.</li>
+            <li><strong>Re-admissions:</strong> Inform the operating consultant ASAP (OOH: on-call reg discusses with on-call consultant).</li>
+            <li><strong>Inpatient Referrals to Gynae-Onc:</strong> Discuss with Gynae-Onc "Consultant of the Week" (chairs MDT; ask team or secretaries <a href="tel:01223216251">01223 216251</a> <button type="button" class="copy-btn" onclick="copyText('01223 216251', this)">Copy</button>), unless a gynae-onc consultant is on-call that day. <strong>NEVER</strong> add patients to Gynae Cancer MDT without consultant discussion.</li>
+            <li><strong>Wound Clinics:</strong> Mon &amp; Thu mornings on Daphne Ward (CNS-run; great for VAC dressings/wound healing).</li>
+            <li><strong>Theatre Expectations:</strong> Review case notes in advance (check Epic Theatre Snapboards). Do <strong>NOT</strong> consent patients unless trained/comfortable.</li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>Day Unit (MTOP &amp; MMM)</h3>
+          <p>Primarily nurse-run; SHOs prescribe MTOP/MMM meds, analgesia, antiemetics, review concerns, and assist with discharge documentation.</p>
+          <div class="callout callout-amber" style="margin-top:12px;">
+            <div class="callout-title">Conscientious Objection to MTOP Prescribing</div>
+            Personal, ethical, or religious objection to prescribing MTOP is fully respected, with <strong>NO justification required</strong>. However, patient care must <strong>NOT</strong> be delayed — inform other ward/on-call SHOs early to arrange another prescriber (or discuss with on-call gynae reg).
+          </div>
+          <h4 style="margin-top:14px;">Daphne Escalation</h4>
+          <ul>
+            <li><strong>Discuss with Reg/Cons:</strong> Unclear dx, deteriorating obs, complex post-op complications, uncontrolled pain/bleeding, complex discharge.</li>
+            <li><strong style="color:var(--nhs-red);">Urgent / 2222:</strong> Haemodynamic instability, suspected sepsis, heavy PV bleeding, chest pain/SOB, reduced consciousness.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Post-Op Care Principles -->
+      <div class="sub-heading">Post-Operative Care Principles</div>
+      <div class="grid-2">
+        <div class="card searchable">
+          <h4>VTE &amp; ReSPECT / CPR</h4>
+          <p>All inpatients require VTE assessment + weight-appropriate LMWH (check pre-op DOAC restart timings/duration). Most gynae patients are for full escalation/CPR (ask on-call reg if unsure).</p>
+        </div>
+        <div class="card searchable">
+          <h4>Drains &amp; Catheters</h4>
+          <p><strong>DO NOT remove</strong> without clear senior instruction — even if minimal output (may protect anastomosis / intra-op complication).</p>
+        </div>
+        <div class="card searchable">
+          <h4>Post-Op Low-Grade Fever</h4>
+          <p>Common after major surgery; examine, perform septic screen, and discuss with team/SpR if OOH.</p>
+        </div>
+        <div class="card searchable">
+          <h4>Paralytic Ileus</h4>
+          <p>Common after major surgery. Minor: NBM + IV fluids. NGT: free drainage initially, then spigot before removal — <strong>DO NOT remove without team discussion</strong>. Avoid/caution with opioids, anticholinergics, TCAs (worsen ileus).</p>
+        </div>
+        <div class="card searchable">
+          <h4>Dual-Surgery &amp; Electrolytes / LFTs</h4>
+          <p><strong>Dual-Surgery (e.g. Colorectal):</strong> Must be reviewed daily by both teams — chase via EpicChat if missed.<br />
+          <strong>Electrolytes/LFTs:</strong> Chronic hyponatraemia &amp; hypoalbuminaemia common pre-op; manage carefully. Remember <strong>SIADH</strong> as common cause of post-op hyponatraemia.</p>
+        </div>
+        <div class="card searchable">
+          <h4>TPN &amp; Refeeding Syndrome</h4>
+          <p>TPN usually via PICC line (TPN dietitians weekdays; Intestinal Failure team weekends; Epic order: <code>Parental Nutrition – adults</code> <button type="button" class="copy-btn" onclick="copyText('Parental Nutrition – adults', this)">Copy</button>). <strong>"Refeeding bloods"</strong> = daily FBC, U&amp;Es, Mg, Ca, and Phosphate (watch for fatal electrolyte/fluid shifts).</p>
+        </div>
+      </div>
+
+      <!-- Discharge Summary Rules -->
+      <div class="sub-heading">Discharge Summary Rules</div>
+      <div class="grid-2">
+        <div class="callout callout-green searchable" style="margin:0;">
+          <div class="callout-title" style="color:var(--nhs-green);">✓ INCLUDE in Discharge Summary</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li>Elective or emergency admission</li>
+            <li>Operation date &amp; procedure (use <code>.opcs</code> <button type="button" class="copy-btn" onclick="copyText('.opcs', this)">Copy</button> — double-check accuracy!)</li>
+            <li>Named consultant &amp; significant complications/events</li>
+            <li>Ongoing plans (e.g. drain/catheter removal) &amp; medication changes</li>
+            <li><strong>VTE prophylaxis plan:</strong> Gynae-onc laparotomy = typically <strong>28 days</strong>; Laparoscopic = typically <strong>2 weeks</strong> (check op-note)</li>
+            <li>Follow-up (almost all post-op gynae-onc discussed at MDT)</li>
+            <li>Gynae-Onc CNS contact details: <a href="tel:01223586892"><strong>01223 586892</strong></a> <button type="button" class="copy-btn" onclick="copyText('01223 586892', this)">Copy</button></li>
+          </ul>
+        </div>
+        <div class="callout callout-red searchable" style="margin:0;">
+          <div class="callout-title" style="color:var(--nhs-red);">✕ AVOID in Discharge Summary</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>NEVER</strong> copy full operation notes or distressing operative findings verbatim — <strong>patients receive a copy!</strong></li>
+            <li>Keep concise and relevant for GPs.</li>
+            <li>The Trust incurs a financial penalty if discharge summaries are inaccurate or delayed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: LADY MARY WARD (POSTNATAL) CLINICAL GUIDE                -->
+    <!-- =================================================================== -->
+    <section id="sec-lmw" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 4 • Postnatal Care</span>
+          <h2 class="section-title">Lady Mary Ward (Postnatal) Clinical Guide</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>Ward Workflow &amp; MLC</h3>
+          <ul>
+            <li><strong>SHO-led postnatal ward</strong> (vaginal births, C-sections, medical/obstetric complications). No routine consultant WR; consultant present ~2 hrs weekday mornings (outside this, contact DU on-call reg/cons).</li>
+            <li><strong>Speak to Midwife-in-Charge first</strong> (08:30 board review) — ward job book is not always complete. Check new admissions from DU/theatre and re-check high-risk patients. <strong>Start TTOs early!</strong></li>
+            <li><strong>MLC (Midwife-Led Care):</strong> Uncomplicated birth; no routine SHO review needed. SHO role: complete TTOs, confirm VTE, check obs stable, respond if midwives raise concerns. Write <em>"fit for midwifery led discharge"</em> when complex patients are ready.</li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>Postnatal Review Checklist</h3>
+          <ul>
+            <li><strong>General:</strong> Pain control, mobility, oral intake, passing urine (TWOC?), passing wind/BO.</li>
+            <li><strong>Observations:</strong> BP, HR, Temp, RR, SpO2 + trends.</li>
+            <li><strong>Obstetric:</strong> Vaginal bleeding/lochia, uterine tone (ideally 2 fingers below umbilicus), perineum or C-section wound.</li>
+            <li><strong>Medical:</strong> Comorbidities, blood results.</li>
+            <li><strong>Breastfeeding &amp; Wellbeing:</strong> Feeding established? Signs of mastitis (esp. septic readmissions)? Postnatal mental health.</li>
+            <li><strong>Discharge Readiness:</strong> Fit for discharge? Follow-up arranged?</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lochia & Contraception -->
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card searchable">
+          <h3>Lochia vs PPH Bedside Guide</h3>
+          <p><strong>Normal progression:</strong> Rubra (Days 0–3/4: red, heavy period) → Serosa (Days ~4–10: pink/brown, lighter) → Alba (Days ~10–6 wks: yellow/white, minimal).</p>
+          <p><strong>Ask 3 Questions:</strong></p>
+          <ol>
+            <li><strong>Pads/hour:</strong> Concerning = soaking <strong>≥1 maternity pad/hr for 2 consecutive hours</strong>.</li>
+            <li><strong>Soaked through?</strong> Front-to-back within an hour / leaking to clothes or bedding?</li>
+            <li><strong>Clots:</strong> Small &lt;2 cm (pea/coin) OK if isolated; Concerning = <strong>≥3 cm (~50p/golf ball)</strong> or recurrent.</li>
+          </ol>
+          <div class="callout callout-red" style="margin:10px 0 0; padding:10px 12px;">
+            <strong>Red Flags:</strong> Offensive smell + uterine tenderness + fever (?endometritis); sudden secondary heavy bleeding &gt;24h (?RPOC/subinvolution); persistent bright red heavy bleed beyond day 4–5; boggy/atonic uterus; tachycardia/hypotension/dizziness.
+          </div>
+        </div>
+
+        <div class="card searchable">
+          <h3>Contraception &amp; Birth Spacing</h3>
+          <ul>
+            <li><strong>Must be discussed &amp; documented on Epic</strong> for ALL women/birthing people before discharge. Ovulation can return as early as 3 weeks postpartum; breastfeeding not reliable unless strict LAM criteria met.</li>
+            <li><strong>Safe Immediately Postpartum (and breastfeeding):</strong> POP, Depo-Provera, Nexplanon, Condoms, Post-placental IUD (if pre-arranged; else community follow-up).</li>
+            <li><strong>Combined Hormonal Contraception (CHC):</strong> <strong>AVOID before 6 weeks postpartum</strong> (avoid earlier if breastfeeding or VTE risk factors).</li>
+            <li><strong>Escalate:</strong> Complex comorbidities, VTE/thrombophilia history, or uncertainty.</li>
+            <li><strong>Birth Spacing:</strong> After C-section → advise waiting <strong>at least 2 years</strong> (WHO). After uncomplicated vaginal birth → no strict minimum, but &lt;6 months increases obstetric risks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Medication Reconciliation & TTO Rules -->
+      <div class="card searchable" style="margin-top:14px;">
+        <h3>Medication Reconciliation &amp; TTO Rules</h3>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <ul>
+              <li><strong>Analgesia:</strong> Paracetamol &amp; Ibuprofen do <strong>NOT</strong> need to be on TTO. Prescribe <strong>Dihydrocodeine</strong> for all operative births if needed (short course opioid if required).</li>
+              <li><strong>Thromboprophylaxis:</strong> Confirm VTE score in Navigator → prescribe LMWH if indicated (if prescribed antenatally, continue for <strong>6 weeks</strong>).</li>
+              <li><strong>Restart regular home meds:</strong> Antihypertensives, thyroxine, inhalers, psychiatric meds.</li>
+              <li><strong>Stop pregnancy-specific meds:</strong> Aspirin (unless indicated), LMWH if no longer needed, gestational diabetes meds if resolved.</li>
+              <li>Always check <strong>drug allergies</strong> and <strong>breastfeeding safety</strong> (ask if unsure!).</li>
+            </ul>
+          </div>
+          <div class="callout callout-blue" style="margin:0;">
+            <div class="callout-title">Iron &amp; Anaemia Protocol</div>
+            <ul style="margin:6px 0 0; padding-left:18px;">
+              <li><strong>Oral Iron (1st-line if Hb &lt;100 g/L; check FBC if Hb &lt;105):</strong> Ferrous fumarate/sulfate <strong>ONE tablet OD (NEVER more than OD!)</strong>. Empty stomach if tolerated; warn constipation/dark stools; consider laxative; continue ≥3 months or until Hb normalises.</li>
+              <li><strong>IV Monofer (2nd-line):</strong> Hb ≤90 g/L (or 80–90 symptomatic), poor tolerance/non-compliance with oral iron, or need for rapid postnatal recovery/breastfeeding support.</li>
+              <li><strong>Blood Transfusion:</strong> Discuss only if symptomatic AND very low <strong>Hb &lt;80 g/L</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Tier LMW Escalation Matrix -->
+      <div class="sub-heading">3-Tier LMW Escalation Matrix</div>
+      <div class="grid-3">
+        <div class="callout callout-green searchable" style="margin:0;">
+          <div class="callout-title" style="color:var(--nhs-green);">Tier A — Manage Independently</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>Raised BP (&gt;140/90):</strong> Confirm 3x manual BPs (30 mins apart), urine protein, PET bloods if concerning, start oral antihypertensive (labetalol/nifedipine) per guideline, increase obs. Escalate if uncontrolled/symptomatic.</li>
+            <li><strong>Pyrexia / Suspected Infection:</strong> Full assessment (wound swabs, HVS, MSU, blood cultures, breast exam, viral swabs), start IV Abx per sepsis guideline, increase monitoring.</li>
+            <li><strong>Low Hb (&lt;105 / &lt;100):</strong> FBC, oral iron OD; Monofer if 80–90 symptomatic; discuss transfusion if &lt;80 &amp; symptomatic.</li>
+            <li><strong>Pain / Poor Mobility:</strong> Optimise analgesia, physio referral.</li>
+            <li><strong>Wound Concerns:</strong> Review, swab if infection suspected, Abx if indicated; escalate to senior if wound breakdown.</li>
+          </ul>
+        </div>
+        <div class="callout callout-amber searchable" style="margin:0;">
+          <div class="callout-title" style="color:var(--nhs-amber-dark);">Tier B — Start Mgmt &amp; Inform Senior</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>Persistent Tachycardia:</strong> Assess pain, bleeding, hydration, infection; check obs &amp; FBC; start fluids/Abx; inform reg/cons if unresolved.</li>
+            <li><strong>High MEOWS / Deteriorating Obs:</strong> Increase monitoring, begin initial mgmt, discuss with on-call reg/cons.</li>
+          </ul>
+        </div>
+        <div class="callout callout-red searchable" style="margin:0;">
+          <div class="callout-title" style="color:var(--nhs-red);">Tier C — Urgent Escalation / 2222</div>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li><strong>Heavy PV Bleeding (?Secondary PPH):</strong> Immediate obs, IV access, bloods, G&amp;S, call senior O&amp;G immediately / consider 2222.</li>
+            <li><strong>Chest Pain / SOB (?PE, MI, cardiomyopathy):</strong> Urgent O&amp;G + medical team escalation, ECG, Sats.</li>
+            <li><strong>Neurological Symptoms:</strong> Headache + visual disturbance, seizure (→ 2222), reduced consciousness → Urgent escalation (?eclampsia / intracranial pathology).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: GYNAECOLOGY EMERGENCY HANDBOOK                           -->
+    <!-- =================================================================== -->
+    <section id="sec-emergencies" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 5 • Acute Presentations</span>
+          <h2 class="section-title">Gynaecology Emergency Handbook</h2>
+        </div>
+      </div>
+
+      <!-- Gynaecological History Checklist -->
+      <div class="card searchable" style="margin-bottom:16px;">
+        <h3>Gynaecological History Checklist</h3>
+        <div class="grid-3" style="margin-top:8px; font-size:0.86rem;">
+          <div><strong>1. Presenting Symptoms:</strong> PV bleeding (IMB/PCB), abnormal discharge, abdo pain, dyspareunia.</div>
+          <div><strong>2. LMP &amp; Menopause:</strong> Last menstrual period or menopause date.</div>
+          <div><strong>3. Pregnancy Test:</strong> Urine hCG result &amp; date (if positive at home).</div>
+          <div><strong>4. Periods:</strong> Menarche/menopause, cycle length, duration, amount (oligo/dys/menorrhagia).</div>
+          <div><strong>5. Sexual History:</strong> Currently active? Last UPSI, current/past STIs, last STI screen.</div>
+          <div><strong>6. Contraception:</strong> Any current method including barrier.</div>
+          <div><strong>7. Cervical Smear:</strong> Last date, result, any previous abnormalities.</div>
+          <div><strong>8. Past Obs/Gynae:</strong> Miscarriage, ectopic, TOP.</div>
+          <div><strong>9. Medical/Surgical &amp; Drugs:</strong> Comorbidities, surgeries, hormonal meds / HRT.</div>
+        </div>
+      </div>
+
+      <!-- 9 Common Gynaecological Emergencies -->
+      <div class="sub-heading">9 Common Gynaecological Emergencies</div>
+
+      <details class="clinical-details searchable" open>
+        <summary>1. Bleeding / Pain in 1st Trimester (≤12 weeks)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Ensure urine hCG done; ask about prior scans in this pregnancy.</li>
+              <li>IUP on scan → ?miscarriage. No scan or no IUP → <strong>rule out ectopic</strong> with USS in Clinic 24.</li>
+              <li>Pelvic exam: bimanual +/- speculum (assess bleeding / POC).</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>FBC, Group &amp; Save; escalate to senior.</li>
+              <li>Discuss scan with Clinic 24 via Epic Secure Chat: <code>EPAU/Gynaecology-Nursing</code> <button type="button" class="copy-btn" onclick="copyText('EPAU/Gynaecology-Nursing', this)">Copy</button>.</li>
+              <li>IV access + NBM if unwell / ?emergency surgery.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>2. Suspected Retained Products of Conception (3 wks post-TOP/miscarriage or 6 wks post-delivery)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Confirm timing of event; ask if POC passed; review last scan &amp; histology.</li>
+              <li>Ensure urine hCG done.</li>
+              <li>Abdo &amp; pelvic exam + <strong>vaginal swabs</strong> (infection is commonest cause).</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>FBC, Group &amp; Save.</li>
+              <li>Senior discussion / ?scan.</li>
+              <li>Prescribe antibiotics or analgesia as required.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>3. Nausea &amp; Vomiting in Pregnancy (≤16 weeks)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Follow Hyperemesis guideline.</li>
+              <li>Urine dip (hCG if no USS yet + urinalysis).</li>
+              <li>Assess signs of dehydration.</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>FBC, U&amp;Es, LFTs, TFTs; Abx if UTI.</li>
+              <li>Liaise with Clinic 24 for outpatient mgmt vs admission.</li>
+              <li><strong>VTE assessment</strong> (may require thromboprophylaxis).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>4. Post-Op Gynaecological Complications (within 4–6 weeks)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Review Epic operative notes; assess fever, pain, discharge.</li>
+              <li>General, abdo &amp; pelvic exam + urine dip.</li>
+              <li>Consider: infection, uterine/bowel perforation, DVT, bowel obstruction.</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>FBC, CRP, U&amp;Es, G&amp;S; wound/vaginal swabs.</li>
+              <li>Senior discussion (USS/CT); Abx if infection suspected.</li>
+              <li>Liaise lead consultant if complex; NBM if unwell / ?theatre.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>5. Acute Abdominal Pain (Negative Urine hCG)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Rule out surgical causes (appendicitis, renal colic, diverticulitis, pyelonephritis).</li>
+              <li>General, abdo &amp; pelvic exam + vaginal swabs.</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>Urgent bloods + inflammatory markers; septic screen if pyrexial; Abx if infection suspected.</li>
+              <li>Senior discussion for non-pregnancy pelvis USS (Main Ultrasound Dept).</li>
+              <li>IV access + NBM for theatre (especially if <strong>?ovarian torsion</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>6. Acute Endometriosis (Not Responding to Simple Analgesia)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Confirm diagnosis &amp; Epic history; review medication compliance.</li>
+              <li>General, abdo &amp; pelvic exam; rule out other acute abdomen.</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>Bloods; ?scan if no recent imaging.</li>
+              <li>Optimise analgesia; admit if needed for pain relief.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>7. Acute Menorrhagia</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Review prior gynae history &amp; imaging.</li>
+              <li>General, abdo &amp; pelvic exam including speculum to assess causes.</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>Assess stability; FBC, G&amp;S.</li>
+              <li>Severe bleeding: consider <strong>Tranexamic acid +/- Norethisterone</strong>.</li>
+              <li>If anaemic: ?blood/iron transfusion. Senior discussion (?imaging / ?endometrial biopsy).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>8. Acute Vulval Swelling / Abscess (e.g. Bartholin's)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Assess redness, swelling, discharge, and systemic signs (pyrexia).</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>Vitals ± bloods; oral Abx if apyrexial.</li>
+              <li>Septic screen + IV Abx if pyrexial; senior discussion ?drainage.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="clinical-details searchable">
+        <summary>9. Ovarian Hyperstimulation Syndrome (OHSS)</summary>
+        <div class="details-body emg-grid">
+          <div class="emg-box">
+            <h5>Assessment</h5>
+            <ul>
+              <li>Confirm LMP + IVF treatment details.</li>
+              <li>Assess bloating, pain, vomiting, leg swelling, SOB.</li>
+              <li>Rule out complications: DVT/PE, ovarian torsion.</li>
+            </ul>
+          </div>
+          <div class="emg-box mgmt">
+            <h5>Management</h5>
+            <ul>
+              <li>FBC, U&amp;Es, LFTs, Coagulation; Thromboprophylaxis.</li>
+              <li>Main USS (TVUS ± chest imaging); if pregnant, discuss fetal scan with Clinic 24.</li>
+              <li>Senior reg review (outpatient vs inpatient management).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 6: EPIC, SYSTEMS & DOCUMENTATION                            -->
+    <!-- =================================================================== -->
+    <section id="sec-epic" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 6 • Digital Systems</span>
+          <h2 class="section-title">Epic, Systems &amp; Documentation</h2>
+        </div>
+      </div>
+
+      <!-- Epic Ward Round List -->
+      <div class="card searchable" style="margin-bottom:14px;">
+        <div class="card-head">
+          <h3>Setting Up Epic Ward Round Patient List</h3>
+          <span class="badge badge-blue">Replaces Paper Lists</span>
+        </div>
+        <ol class="step-list">
+          <li><span class="step-num">1</span><div>Go to <strong>Patient Lists &gt; Edit List &gt; Create my list</strong> → name it (e.g. <code>Ward round list</code>).</div></li>
+          <li><span class="step-num">2</span><div>Click <strong>Copy</strong> → search for <code>Gynae departmental template</code> (Patient List ID: <code>224295</code> <button type="button" class="copy-btn" onclick="copyText('224295', this)">Copy ID</button>) → Accept. Automatically imports: Ward, Bed, MRN, Name/Age/Gender, Lead Consultant, Problem, VTE Assessment done?, Resus Status, Summary - all services, To Do - All services.</div></li>
+          <li><span class="step-num">3</span><div>Populate patients: Under <strong>Available Lists &gt; Services</strong>, select <code>Gynaecology - on call</code> and drag the people icon into your list. (Tip: create extra lists for GONC, UROG if helpful.)</div></li>
+          <li><span class="step-num">4</span><div><strong>Handover Entry:</strong> Click <code>Write Handover</code> (top left) to log Summary &amp; To-Do items. <strong>IMPORTANT:</strong> All specialties' entries appear in the table, but editing is <strong>context-specific</strong> — select the right specialty from the top-right box (e.g. <code>Gynaecological Oncology</code>) to view/edit text.</div></li>
+        </ol>
+      </div>
+
+      <div class="grid-2">
+        <!-- SmartPhrases -->
+        <div class="card searchable">
+          <h3>Epic SmartPhrases</h3>
+          <p>Lookup via <strong>My Tools &gt; My Smart Phrases &gt; User:</strong> <code>MACKENZIE, CIARA</code> (<code>MACKENC2</code> <button type="button" class="copy-btn" onclick="copyText('MACKENC2', this)">Copy</button>) → double-click → Create Copy or Accept:</p>
+          <ul>
+            <li><code>.goncwr</code> <button type="button" class="copy-btn" onclick="copyText('.goncwr', this)">Copy</button> — Gynae-onc ward round template</li>
+            <li><code>.goncpostop</code> <button type="button" class="copy-btn" onclick="copyText('.goncpostop', this)">Copy</button> — Post-op ward round template</li>
+            <li><code>.opcs</code> <button type="button" class="copy-btn" onclick="copyText('.opcs', this)">Copy</button> — Pulls operation date &amp; procedure into discharge summary (always double-check!)</li>
+          </ul>
+        </div>
+
+        <!-- Outpatient Referrals at Discharge -->
+        <div class="card searchable">
+          <div class="card-head">
+            <h3>Outpatient Referrals at Discharge</h3>
+            <span class="badge badge-red">CRITICAL</span>
+          </div>
+          <p>Must be ordered via <strong>Orders Only</strong> (<em>Epic icon top left &gt; Patient Care &gt; Orders Only</em>) — otherwise the order <strong>disappears upon discharge!</strong></p>
+          <ul>
+            <li><strong>Post-Menopausal Bleeding (OOH/OPD):</strong> <code>OPD referral to Post-Menopausal Bleed Clinic</code> | Code: <code>REF373</code> <button type="button" class="copy-btn" onclick="copyText('REF373', this)">Copy</button> (CUH OP REFERRALS)</li>
+            <li><strong>Other Suspected Gynae Cancer:</strong> <code>OPD referral to Gynaecologic Oncology</code> | Code: <code>REF29</code> <button type="button" class="copy-btn" onclick="copyText('REF29', this)">Copy</button> (CUH OP GEN ADULT)</li>
+          </ul>
+        </div>
+
+        <!-- EpicChat Groups -->
+        <div class="card searchable">
+          <h3>EpicChat Groups</h3>
+          <ul>
+            <li><code>Gynaeoncology Team Doctors - Inpatient</code> <button type="button" class="copy-btn" onclick="copyText('Gynaeoncology Team Doctors - Inpatient', this)">Copy</button> (contact if not seen by 1pm)</li>
+            <li><code>Gynaecology Oncology Specialist Nurses (surgical)</code> <button type="button" class="copy-btn" onclick="copyText('Gynaecology Oncology Specialist Nurses (surgical)', this)">Copy</button></li>
+            <li><code>EPAU/Gynaecology-Nursing</code> <button type="button" class="copy-btn" onclick="copyText('EPAU/Gynaecology-Nursing', this)">Copy</button> (Clinic 24 scan discussions)</li>
+          </ul>
+        </div>
+
+        <!-- TPN & Datix -->
+        <div class="card searchable">
+          <h3>TPN Orders &amp; Datix Reporting</h3>
+          <ul>
+            <li><strong>TPN Epic Order:</strong> <code>Parental Nutrition – adults</code> <button type="button" class="copy-btn" onclick="copyText('Parental Nutrition – adults', this)">Copy</button> (TPN dietitians weekdays; Intestinal Failure team weekends).</li>
+            <li><strong>Datix Incident Reporting:</strong> Access via CUH Connect staff intranet portal for ALL clinical safety events &amp; near misses. Support: <a href="mailto:cuh.datix@nhs.net">cuh.datix@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('cuh.datix@nhs.net', this)">Copy</button> / <a href="tel:01223256087">01223 256087</a> <button type="button" class="copy-btn" onclick="copyText('01223 256087', this)">Copy</button>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 7: ROTAS, LEAVE, SWAPS & STUDY LEAVE (PGMC)                 -->
+    <!-- =================================================================== -->
+    <section id="sec-rotas" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 7 • Staffing &amp; PGMC</span>
+          <h2 class="section-title">Rotas, Leave, Swaps &amp; Study Leave (PGMC)</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>Two Google Sheets Rotas (Bookmark Them!)</h3>
+          <ul>
+            <li><strong>Master Rota:</strong> Weekly workstation allocation — updated every Friday (check for mid-week changes!).</li>
+            <li><strong>Rolling Rota:</strong> Long-term roster for AL, SL, swaps, and locums.</li>
+          </ul>
+          <a href="https://docs.google.com/spreadsheets/d/1Xnke9G6cq-T8N7uMc3d5Awe3DnbC4OfNV6IpgNYMACA/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="link-btn">Open 2026 Master Rota ↗</a>
+        </div>
+
+        <div class="card searchable">
+          <h3>Annual Leave, Lieu Days, Swaps &amp; Locums</h3>
+          <ul>
+            <li><strong>Annual Leave:</strong> Email <a href="mailto:shd-obsandgynaerotas@nhs.net">shd-obsandgynaerotas@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('shd-obsandgynaerotas@nhs.net', this)">Copy</button>. Min <strong>6 weeks' notice</strong>. Max <strong>2 doctors off</strong> at any time (AL + SL combined) to protect SDT, GPVTS &amp; sickness cover. Booked in blocks (Aug–Jan &amp; Feb–Jul); spread equally (Christmas/school holidays are pinch points). Any 10-hour shift can be booked for leave.</li>
+            <li><strong>Lieu Days (TOIL):</strong> Lieu ≠ AL (AL prioritised). Book AFTER working Bank Holiday. Priority to those who worked BH over zero-day. Unusable lieu days can be paid. Mandatory training/SL on a Non-Working Day earns a lieu day.</li>
+            <li><strong>Swaps:</strong> Email shared mailbox with as much notice as possible, CC swap partner. Like-for-like (e.g. Night = Night). Cannot swap out of BH or school holiday if it leaves a gap.</li>
+            <li><strong>Locums:</strong> Check side of Rolling Rota. Emailed ~2 weeks ahead → WhatsApp if urgent → Phone call if very urgent.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sickness Protocol -->
+      <div class="callout callout-amber searchable">
+        <div class="callout-title">Sickness Protocol</div>
+        Email <strong>Medical Staffing</strong> AND <strong>Ms Sara Latif</strong> (and email again upon return) + immediately <strong>WhatsApp, text, or call your supervising consultant</strong> so cover can be arranged.
+      </div>
+
+      <!-- Study Leave & PGMC Rules -->
+      <div class="card searchable">
+        <h3>Study Leave &amp; PGMC Application Rules</h3>
+        <ul>
+          <li><strong>Rota Approval FIRST:</strong> Fill out Study Leave form, get Educational Supervisor signature, and send to <a href="mailto:shd-obsandgynaerotas@nhs.net">shd-obsandgynaerotas@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('shd-obsandgynaerotas@nhs.net', this)">Copy</button> (rota team will NOT book SL without Applicant + ES signatures).</li>
+          <li><strong>Standard PGMC Form Eligibility (FY2, ST1+, SpR):</strong> (1) Curricular requirement (see <a href="https://heeoe.hee.nhs.uk/Study_Leave" target="_blank" rel="noopener noreferrer">heeoe.hee.nhs.uk/Study_Leave</a>), (2) Expenses ≤£600, (3) UK course.</li>
+          <li><strong>Aspirational Form:</strong> Required IN ADDITION (with TPD sign-off) for courses &gt;£600, international courses, or non-curricular/aspirational activity. Committee won't normally fund courses elsewhere if similar local tuition exists.</li>
+          <li><strong>Deadlines &amp; Funding:</strong> Apply BEFORE leave (min 6 weeks' notice). <strong>Retrospective applications will NOT be funded!</strong> Must contact PGMC before taking leave if no written approval received (unofficial absence = serious breach).</li>
+          <li><strong>Expenses:</strong> UK travel (excl. Ireland) = 2nd-class rail fare or mileage. Subsistence = standard <strong>£50/night</strong> contribution if hotel needed (NOT normally given for London or commuting distance from Cambridge).</li>
+          <li><strong>Return PGMC Form To:</strong> Study Leave Administrator, PGMC, Box 111, Addenbrooke's Hospital, Hills Road, Cambridge CB2 2SP | Tel: <a href="tel:01223217105">01223 217105</a> <button type="button" class="copy-btn" onclick="copyText('01223 217105', this)">Copy</button> (Ext <code>217105</code> <button type="button" class="copy-btn" onclick="copyText('217105', this)">Copy</button>) | Email: <a href="mailto:pgmcstudyleaveadmin@medschl.cam.ac.uk">pgmcstudyleaveadmin@medschl.cam.ac.uk</a> <button type="button" class="copy-btn" onclick="copyText('pgmcstudyleaveadmin@medschl.cam.ac.uk', this)">Copy</button> | Forms: <a href="https://www.cam-pgmc.ac.uk" target="_blank" rel="noopener noreferrer">www.cam-pgmc.ac.uk</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 8: TRAINING WEEKS, TEACHING, MDTs & MANDATORY TRAINING      -->
+    <!-- =================================================================== -->
+    <section id="sec-training" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 8 • Education &amp; Governance</span>
+          <h2 class="section-title">Training Weeks, Teaching, MDTs &amp; Mandatory Training</h2>
+        </div>
+      </div>
+
+      <div class="callout callout-blue searchable" style="margin-top:0;">
+        <div class="callout-title">Individualised Training Week ("Design Your Own Rota")</div>
+        Minimum requirement: <strong>2 Gynae theatre lists + 2 Clinics (min 1 gynae + 1 obs)</strong>. Discuss with Educational Supervisor beforehand AND email your plan to the Rota Coordinator (NOT a week off or admin/audit week). State your learning goals to the consultant (e.g. port insertion, Mini-CEX). Book Colposcopy, Hysteroscopy (Clinic 21 nurses), IVF, and Ultrasound in advance.
+      </div>
+
+      <!-- Training Week Booking Table -->
+      <div class="sub-heading">Training Week Booking Directory</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session / Clinic / MDT</th>
+              <th>Lead / Contact</th>
+              <th>When &amp; Where</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="searchable">
+              <td><strong>Urogynae Clinic</strong></td>
+              <td>Miss Pandeva (<a href="mailto:ivilina.pandeva1@nhs.net">ivilina.pandeva1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('ivilina.pandeva1@nhs.net', this)">Copy</button>), Miss Medina-Lucena (<a href="mailto:hayser.medinalucena@nhs.net">hayser.medinalucena@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('hayser.medinalucena@nhs.net', this)">Copy</button>), Mr Pradhan</td>
+              <td>Mon AM/PM (Clinic 21), Tue AM, Wed AM, Fri AM</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Urogynae Theatres</strong></td>
+              <td>Miss Pandeva, Miss Medina-Lucena, Mr Pradhan</td>
+              <td>Email above to arrange</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>GONC Theatres / Clinics</strong></td>
+              <td>Mr Haldar (<a href="mailto:krishnayan.haldar@nhs.net">krishnayan.haldar@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('krishnayan.haldar@nhs.net', this)">Copy</button>), Mr Baldwin (<a href="mailto:peter.baldwin4@nhs.net">peter.baldwin4@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('peter.baldwin4@nhs.net', this)">Copy</button>)</td>
+              <td>ATC Theatres / Clinic 21</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Repro Med Clinics / Theatres</strong></td>
+              <td>Mr Banerjee (<a href="mailto:saikat.banerjee@nhs.net">saikat.banerjee@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('saikat.banerjee@nhs.net', this)">Copy</button>), Miss Gelson (<a href="mailto:emily.gelson1@nhs.net">emily.gelson1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('emily.gelson1@nhs.net', this)">Copy</button>), Miss Barratt (<a href="mailto:rachel.barratt8@nhs.net">rachel.barratt8@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('rachel.barratt8@nhs.net', this)">Copy</button>)</td>
+              <td>Email to arrange</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Pre-term Surveillance Clinics</strong></td>
+              <td>Miss Latif, Miss Hoveyda (<a href="mailto:f.hoveyda@nhs.net">f.hoveyda@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('f.hoveyda@nhs.net', this)">Copy</button>), Miss Spring (<a href="mailto:Abigail.spring1@nhs.net">Abigail.spring1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('Abigail.spring1@nhs.net', this)">Copy</button>), Mr Shreeve</td>
+              <td>Email to arrange</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Hypertension ANC</strong></td>
+              <td>Miss Hoveyda (<a href="mailto:f.hoveyda@nhs.net">f.hoveyda@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('f.hoveyda@nhs.net', this)">Copy</button>)</td>
+              <td>Mon PM (not every week)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Haematology Clinic</strong></td>
+              <td>Mr Will Thomas (<a href="mailto:w.thomas1@nhs.net">w.thomas1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('w.thomas1@nhs.net', this)">Copy</button>) &amp; Miss Kemp</td>
+              <td>Mon PM, Haemophilia Centre (by concourse)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Perinatal Mental Health</strong></td>
+              <td>Miss Kemp (<a href="mailto:Michelle.kemp3@nhs.net">Michelle.kemp3@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('Michelle.kemp3@nhs.net', this)">Copy</button>)</td>
+              <td>All day Tue, Clinic 22</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Diabetes ANC</strong></td>
+              <td>Miss Patient</td>
+              <td>Tue PM, Clinic 21 (Just turn up)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Maternal Med &amp; Fetal Med MDT</strong></td>
+              <td>Miss Patient &amp; Miss Brewster</td>
+              <td>Wed AM, FMSR (Just turn up)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Renal Clinic</strong></td>
+              <td>Miss Patient (<a href="mailto:charlotte.patient1@nhs.net">charlotte.patient1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('charlotte.patient1@nhs.net', this)">Copy</button>)</td>
+              <td>4th Wed of month</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Cardiac Clinic</strong></td>
+              <td>Miss Patient (<a href="mailto:charlotte.patient1@nhs.net">charlotte.patient1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('charlotte.patient1@nhs.net', this)">Copy</button>)</td>
+              <td>2nd Fri, Clinic 22</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Hysteroscopy &amp; Colposcopy</strong></td>
+              <td>Book via Clinic 21 nurses</td>
+              <td>Colposcopy AM 08:30; Hysteroscopy PM 13:30</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Urogynae MDT</strong></td>
+              <td>Just turn up</td>
+              <td>Mon 13:00, SR2A</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Gynae Oncology MDT</strong></td>
+              <td>Mr Haldar / Mr Baldwin (Online link: Wendy Moss)</td>
+              <td>Tue 13:00–15:30</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Repro Med MDT</strong></td>
+              <td>Mr Banerjee (Just turn up)</td>
+              <td>Tue 08:00–09:00, Clinic 24</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>IVF Clinics</strong></td>
+              <td>Miss Prakash (<a href="mailto:alka.prakash@nhs.net">alka.prakash@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('alka.prakash@nhs.net', this)">Copy</button>), Dr MacDougall (<a href="mailto:janemacdougall@nhs.net">janemacdougall@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('janemacdougall@nhs.net', this)">Copy</button>)</td>
+              <td>Daily — OFF-SITE at Cambridge IVF</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Weekly Teaching, MDTs, SDT & Mandatory -->
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card searchable">
+          <h3>Weekly Teaching, MDTs, SDT &amp; Ultrasound</h3>
+          <ul>
+            <li><strong>Weekly Departmental Teaching (Miss Kemp):</strong> Tuesdays 13:00–14:00, FMSR (includes Journal Club).</li>
+            <li><strong>TRAM Meeting (Dr Mackenzie &amp; Dr Chatterjee):</strong> Tue &amp; Thu 09:00 (great for GP trainees; remote option).</li>
+            <li><strong>Colposcopy MDT:</strong> 3rd Tuesday of month, 12:00 noon.</li>
+            <li><strong>Intrapartum / Maternity Forum / CTG:</strong> Wednesdays lunchtime.</li>
+            <li><strong>Audit Meetings:</strong> Obstetric Audit Thu lunchtime; Gynae Audit/Risk monthly.</li>
+            <li><strong>Grade-Specific &amp; SDT:</strong> FY2 SDT (4 days/rotation, rota'd) + FY2 Teaching (Fri lunchtime); GPVTS Teaching (Wed AM/PM — return for afternoon duties if morning); O&amp;G ST Regional Teaching (deanery website); Laparoscopic Training (Saikat Banerjee emails details — Levels 1–3, cadaveric, anastomosis, basic surgical).</li>
+            <li><strong>Ultrasound Opportunities:</strong> Clinic 24 (consultant scanning daily except Thu sonographer — check with Clinic 24 clerk &amp; rota team); Obstetric scanning (Miss Salim or Fetal Medicine / sonographers via rota team).</li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>Mandatory Training &amp; Onboarding Checklist</h3>
+          <ul>
+            <li>Trust Induction (incl. Epic) &amp; Local Induction</li>
+            <li><strong>Safeguarding Levels 1, 2 &amp; 3:</strong> <a href="mailto:cuh.dotlearning@nhs.net">cuh.dotlearning@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('cuh.dotlearning@nhs.net', this)">Copy</button> / <a href="mailto:dot@addenbrookes.nhs.uk">dot@addenbrookes.nhs.uk</a> <button type="button" class="copy-btn" onclick="copyText('dot@addenbrookes.nhs.uk', this)">Copy</button></li>
+            <li><strong>Resuscitation Training:</strong> Ext. <code>3390</code> <button type="button" class="copy-btn" onclick="copyText('3390', this)">Copy</button></li>
+            <li><strong>PROMPT, CTG Study Days &amp; Obs Drills:</strong> Book via Rosie Reception / auto-rota'd — <strong>MANDATORY, not optional!</strong></li>
+            <li><strong>NSC Newborn Screening e-learning:</strong> <a href="http://cpd.screening.nhs.uk/elearning" target="_blank" rel="noopener noreferrer">cpd.screening.nhs.uk/elearning</a></li>
+            <li><strong>Supervision:</strong> Meet Educational Supervisor in Month 1, compulsory monthly meetings, TO1s (Nov &amp; pre-ARCP), Training Matrix (PIs &amp; CiPs), Monthly Resident Dr Forum.</li>
+            <li><strong>New Starter Form (FY2/GPVTS):</strong> Submit NHS email, mobile, FT/LTFT%, career goals, post interests, projects/research, and ES preference.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 9: LEADERSHIP & COMPLETE KEY DIRECTORY                      -->
+    <!-- =================================================================== -->
+    <section id="sec-directory" class="guide-section">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Section 9 • Contacts &amp; Governance</span>
+          <h2 class="section-title">Leadership &amp; Complete Key Directory</h2>
+        </div>
+      </div>
+
+      <!-- Leadership Chain -->
+      <div class="callout callout-blue searchable" style="margin-top:0;">
+        <div class="callout-title">Departmental Leadership Chain</div>
+        <strong>Divisional Director:</strong> Victoria Alner → <strong>Clinical Director:</strong> Rajiv Choudary → <strong>Clinical Leads:</strong> Mr Ashish Pradhan (Gynae), Dr Helen Bolton (Gynae-Onc), Miss Rachel Barratt (Obstetrics) | <strong>RCOG College Tutors:</strong> Mr Pubudu Pathiraja &amp; Miss Michelle Kemp.
+      </div>
+
+      <!-- Complete Directory Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40%;">Role / Department</th>
+              <th>Contact / Number / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="searchable row-emergency">
+              <td><strong style="color:var(--nhs-red);">Emergency Crash / Obstetric Collapse</strong></td>
+              <td><a href="tel:2222" style="color:var(--nhs-red); font-weight:800;">2222</a> <button type="button" class="copy-btn" onclick="copyText('2222', this)">Copy</button> — Respond immediately, even when covering Gynae</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Gynaeoncology CNS Team</strong></td>
+              <td><a href="tel:01223586892"><strong>01223 586892</strong></a> <button type="button" class="copy-btn" onclick="copyText('01223 586892', this)">Copy</button> — Include on all gynae-onc discharge letters</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Gynaeoncology Secretaries</strong></td>
+              <td><a href="tel:01223216251"><strong>01223 216251</strong></a> <button type="button" class="copy-btn" onclick="copyText('01223 216251', this)">Copy</button> — Rosie Level 1 corridor, 1st room on right</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Resuscitation Training Officer</strong></td>
+              <td>Ext. <code>3390</code> <button type="button" class="copy-btn" onclick="copyText('3390', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Rota Mailbox &amp; Consultant</strong></td>
+              <td><a href="mailto:shd-obsandgynaerotas@nhs.net">shd-obsandgynaerotas@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('shd-obsandgynaerotas@nhs.net', this)">Copy</button> (Rota Consultant: Ms Sara Latif)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>PGMC Study Leave Administrator</strong></td>
+              <td><a href="tel:01223217105">01223 217105</a> <button type="button" class="copy-btn" onclick="copyText('01223 217105', this)">Copy</button> / Ext. <code>217105</code> <button type="button" class="copy-btn" onclick="copyText('217105', this)">Copy</button><br /><a href="mailto:pgmcstudyleaveadmin@medschl.cam.ac.uk">pgmcstudyleaveadmin@medschl.cam.ac.uk</a> <button type="button" class="copy-btn" onclick="copyText('pgmcstudyleaveadmin@medschl.cam.ac.uk', this)">Copy</button> (Box 111)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Guardian of Safe Working Admin</strong></td>
+              <td>Nora Kerezsi — Ext. <code>254552</code> <button type="button" class="copy-btn" onclick="copyText('254552', this)">Copy</button><br /><a href="mailto:nora.kerezsi2@nhs.net">nora.kerezsi2@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('nora.kerezsi2@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Exception Reporting</strong></td>
+              <td><a href="mailto:cuh.guardian@nhs.net">cuh.guardian@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('cuh.guardian@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Freedom to Speak Up Guardian</strong></td>
+              <td>Claire Patterson (Confidential support)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Datix Support (Safety &amp; Quality)</strong></td>
+              <td><a href="mailto:cuh.datix@nhs.net">cuh.datix@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('cuh.datix@nhs.net', this)">Copy</button> / <a href="tel:01223256087">01223 256087</a> <button type="button" class="copy-btn" onclick="copyText('01223 256087', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Trust Induction &amp; Safeguarding (DOT Learning)</strong></td>
+              <td><a href="mailto:cuh.dotlearning@nhs.net">cuh.dotlearning@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('cuh.dotlearning@nhs.net', this)">Copy</button><br /><a href="mailto:dot@addenbrookes.nhs.uk">dot@addenbrookes.nhs.uk</a> <button type="button" class="copy-btn" onclick="copyText('dot@addenbrookes.nhs.uk', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Coil Clinic (Clinic 25 / Daphne)</strong></td>
+              <td>Ana Corte-Real — <a href="mailto:ana.corte-real@nhs.net">ana.corte-real@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('ana.corte-real@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Gynae-Onc / Colposcopy MDT Coordinator</strong></td>
+              <td>Wendy Moss (for remote MS Teams links)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Gynae Risk Meeting Presentations</strong></td>
+              <td><a href="mailto:kirsty.watts11@nhs.net">kirsty.watts11@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('kirsty.watts11@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Obstetric Audit Presentations</strong></td>
+              <td><a href="mailto:hannah.missfelderlobos@nhs.net">hannah.missfelderlobos@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('hannah.missfelderlobos@nhs.net', this)">Copy</button><br /><a href="mailto:N.shreeve@nhs.net">N.shreeve@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('N.shreeve@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Maternity Forum / CTG Presentations</strong></td>
+              <td><a href="mailto:lucy.maudlin1@nhs.net">lucy.maudlin1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('lucy.maudlin1@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Maternal Medicine MDT Presentations</strong></td>
+              <td><a href="mailto:Charlotte.Patient1@nhs.net">Charlotte.Patient1@nhs.net</a> <button type="button" class="copy-btn" onclick="copyText('Charlotte.Patient1@nhs.net', this)">Copy</button></td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>Clinical Leads</strong></td>
+              <td>Miss Rachel Barratt (Obstetrics) • Mr Ashish Pradhan (Gynaecology) • Dr Helen Bolton (Gynae-Oncology)</td>
+            </tr>
+            <tr class="searchable">
+              <td><strong>RCOG College Tutors</strong></td>
+              <td>Mr Pubudu Pathiraja &amp; Miss Michelle Kemp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER, BACK TO TOP & TOAST                                           -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Obs &amp; Gynae Clinical Survival Guide</strong> — The Rosie Hospital &amp; Addenbrooke's (Cambridge University Hospitals NHS Foundation Trust, August 2026)<br />
+      For internal clinical reference. Always verify urgent pathways and local trust guidelines on CUH Connect.
+    </div>
+  </footer>
+
+  <button id="backToTop" type="button" class="back-to-top no-print" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+  <div id="toast" class="toast no-print" role="status" aria-live="polite">Copied!</div>
+
+  <!-- ===================================================================== -->
+  <!-- PURE JAVASCRIPT — COPY, SEARCH, SCHEDULE TOGGLE, SCROLL SPY, PRINT    -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. One-Click Copy to Clipboard (iFrame-safe)
+    let toastTimer = null;
+    function copyText(text, btn) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        if (btn) {
+          if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => {
+            btn.textContent = btn.dataset.orig;
+            btn.classList.remove('copied');
+          }, 1400);
+        }
+
+        const toast = document.getElementById('toast');
+        toast.textContent = 'Copied "' + text + '"';
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      } catch (e) {
+        // Fallback silently
+      }
+    }
+
+    // 2. Schedule Toggle (All / Weekdays / Weekends)
+    let currentSchedule = 'all';
+    function setScheduleFilter(mode) {
+      currentSchedule = mode;
+      const wd = document.getElementById('sched-weekdays');
+      const we = document.getElementById('sched-weekends');
+      wd.classList.toggle('hidden', mode === 'weekends');
+      we.classList.toggle('hidden', mode === 'weekdays');
+
+      ['all', 'weekdays', 'weekends'].forEach(m => {
+        document.getElementById('tog-' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    // 3. Live Search Filtering
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchStatus = document.getElementById('searchStatus');
+    const emptyState = document.getElementById('emptyState');
+
+    function applySearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      const active = q.length > 0;
+      clearBtn.classList.toggle('hidden', !active);
+
+      if (active) {
+        document.getElementById('sched-weekdays').classList.remove('hidden');
+        document.getElementById('sched-weekends').classList.remove('hidden');
+      } else {
+        setScheduleFilter(currentSchedule);
+      }
+
+      let totalMatches = 0;
+      document.querySelectorAll('.guide-section').forEach(sec => {
+        const items = sec.querySelectorAll('.searchable');
+        let secMatches = 0;
+        items.forEach(item => {
+          const match = !active || item.textContent.toLowerCase().includes(q);
+          item.classList.toggle('hidden', !match);
+          if (match) {
+            secMatches++;
+            if (active && item.tagName === 'DETAILS') item.open = true;
+          }
+        });
+        sec.classList.toggle('hidden', active && secMatches === 0);
+        totalMatches += secMatches;
+      });
+
+      if (active) {
+        searchStatus.classList.remove('hidden');
+        searchStatus.textContent = totalMatches === 1 ? 'Showing 1 matching item' : 'Showing ' + totalMatches + ' matching items';
+        emptyState.classList.toggle('hidden', totalMatches > 0);
+      } else {
+        searchStatus.classList.add('hidden');
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    function clearSearch() {
+      searchInput.value = '';
+      applySearch();
+      searchInput.focus();
+    }
+
+    searchInput.addEventListener('input', applySearch);
+
+    // 4. Print Guide (auto-expand all details before printing)
+    function printGuide() {
+      document.querySelectorAll('details.clinical-details').forEach(d => d.open = true);
+      window.print();
+    }
+
+    // 5. Scroll Spy & Back to Top
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('.guide-section');
+    const backToTop = document.getElementById('backToTop');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navTabs.forEach(t => t.classList.toggle('active', t.dataset.nav === entry.target.id));
+        }
+      });
+    }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+
+    sections.forEach(s => observer.observe(s));
+
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
+  </script>
+</body>
+</html>

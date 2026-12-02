@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Obstetric Nomenclature Calculator (G_P_+_)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .notation {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .digit {
+      display: inline-block;
+      padding: 0 3px;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .digit.pulse {
+      background-color: rgba(59, 130, 246, 0.45);
+      transform: scale(1.12);
+    }
+
+    .twins-tag {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      margin-left: 8px;
+    }
+
+    .maths-check {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .pill.g { background: var(--accent-soft); color: var(--accent); }
+    .pill.p { background: var(--green-soft); color: var(--green); }
+    .pill.l { background: var(--amber-soft); color: var(--amber); }
+    .pill.t { background: var(--purple-soft); color: var(--purple); }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 12px;
+    }
+
+    .row-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .row-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .stepper button:hover { background: #e2e8f0; }
+
+    .stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider::before { transform: translateX(20px); }
+
+    .presets-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>UK Obstetric Nomenclature</h1>
+    <p class="subtitle">24+0 weeks is the UK cutoff between Parity (P) and early losses (+).</p>
+
+    <div class="hero">
+      <div class="notation" id="notation"></div>
+      <div class="maths-check" id="mathsCheck"></div>
+    </div>
+
+    <div class="pills" id="pills"></div>
+
+    <div class="controls">
+      <div class="row">
+        <div>
+          <div class="row-label">Currently Pregnant?</div>
+          <div class="row-sub">Adds +1 to G only (never P)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pregnantToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="row-label">Deliveries ≥ 24+0 weeks</div>
+          <div class="row-sub">Live births or stillbirths (counts pregnancies, not babies)</div>
+        </div>
+        <div class="stepper">
+          <button type="button" id="decP">−</button>
+          <span id="valP">1</span>
+          <button type="button" id="incP">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="row-label">Losses &lt; 24+0 weeks</div>
+          <div class="row-sub">Miscarriage, TOP, ectopic, molar</div>
+        </div>
+        <div class="stepper">
+          <button type="button" id="decL">−</button>
+          <span id="valL">1</span>
+          <button type="button" id="incL">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="row-label">Includes Twins / Multiples</div>
+          <div class="row-sub">Still counts as 1 pregnancy, annotated as (twins)</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="twinsToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="presets-title">Classic Exam Traps</div>
+    <div class="presets">
+      <button class="preset-btn" data-preset="first">First Pregnancy (32w)</button>
+      <button class="preset-btn" data-preset="twins">Twins (36w) + Ectopic (7w)</button>
+      <button class="preset-btn" data-preset="stillbirth">Stillbirth (28w) + TOP + Now</button>
+      <button class="preset-btn" data-preset="reset">Reset to G0P0</button>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      isCurrentlyPregnant: true,
+      deliveries24Plus: 1,
+      lossesUnder24: 1,
+      hasTwins: false
+    };
+
+    const presets = {
+      first:      { isCurrentlyPregnant: true,  deliveries24Plus: 0, lossesUnder24: 0, hasTwins: false },
+      twins:      { isCurrentlyPregnant: false, deliveries24Plus: 1, lossesUnder24: 1, hasTwins: true  },
+      stillbirth: { isCurrentlyPregnant: true,  deliveries24Plus: 1, lossesUnder24: 1, hasTwins: false },
+      reset:      { isCurrentlyPregnant: false, deliveries24Plus: 0, lossesUnder24: 0, hasTwins: false }
+    };
+
+    const el = {
+      notation: document.getElementById("notation"),
+      mathsCheck: document.getElementById("mathsCheck"),
+      pills: document.getElementById("pills"),
+      pregnantToggle: document.getElementById("pregnantToggle"),
+      twinsToggle: document.getElementById("twinsToggle"),
+      valP: document.getElementById("valP"),
+      valL: document.getElementById("valL")
+    };
+
+    function render(changed = []) {
+      const g = state.deliveries24Plus + state.lossesUnder24 + (state.isCurrentlyPregnant ? 1 : 0);
+      const p = state.deliveries24Plus;
+      const l = state.lossesUnder24;
+
+      // Sync controls
+      el.pregnantToggle.checked = state.isCurrentlyPregnant;
+      el.twinsToggle.checked = state.hasTwins;
+      el.valP.textContent = p;
+      el.valL.textContent = l;
+
+      // Build notation HTML
+      const lossHtml = l > 0
+        ? `<span class="digit" data-slot="L">+${l}</span>`
+        : "";
+      const twinsHtml = state.hasTwins
+        ? `<span class="twins-tag">(twins)</span>`
+        : "";
+
+      el.notation.innerHTML =
+        `G<span class="digit" data-slot="G">${g}</span>` +
+        `P<span class="digit" data-slot="P">${p}</span>` +
+        lossHtml + twinsHtml;
+
+      // Pulse changed digits
+      changed.forEach(slot => {
+        const node = el.notation.querySelector(`[data-slot="${slot}"]`);
+        if (node) {
+          node.classList.add("pulse");
+          setTimeout(() => node.classList.remove("pulse"), 350);
+        }
+      });
+
+      // Maths check
+      el.mathsCheck.textContent = state.isCurrentlyPregnant
+        ? `Maths check: G(${g}) = P(${p}) + losses(${l}) + 1 (current)`
+        : `Maths check: G(${g}) = P(${p}) + losses(${l})`;
+
+      // Breakdown pills
+      const pills = [
+        `<span class="pill g">G${g}: ${g} total pregnanc${g === 1 ? "y" : "ies"}</span>`,
+        `<span class="pill p">P${p}: ${p} ≥24w</span>`
+      ];
+      if (l > 0) pills.push(`<span class="pill l">+${l}: ${l} &lt;24w</span>`);
+      if (state.hasTwins) pills.push(`<span class="pill t">Multiples = 1 pregnancy</span>`);
+      el.pills.innerHTML = pills.join("");
+    }
+
+    // Event listeners
+    el.pregnantToggle.addEventListener("change", e => {
+      state.isCurrentlyPregnant = e.target.checked;
+      render(["G"]);
+    });
+
+    el.twinsToggle.addEventListener("change", e => {
+      state.hasTwins = e.target.checked;
+      render();
+    });
+
+    document.getElementById("incP").addEventListener("click", () => {
+      if (state.deliveries24Plus < 10) {
+        state.deliveries24Plus++;
+        render(["G", "P"]);
+      }
+    });
+
+    document.getElementById("decP").addEventListener("click", () => {
+      if (state.deliveries24Plus > 0) {
+        state.deliveries24Plus--;
+        render(["G", "P"]);
+      }
+    });
+
+    document.getElementById("incL").addEventListener("click", () => {
+      if (state.lossesUnder24 < 10) {
+        state.lossesUnder24++;
+        render(["G", "L"]);
+      }
+    });
+
+    document.getElementById("decL").addEventListener("click", () => {
+      if (state.lossesUnder24 > 0) {
+        state.lossesUnder24--;
+        render(["G", "L"]);
+      }
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        Object.assign(state, presets[btn.dataset.preset]);
+        render(["G", "P", "L"]);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
