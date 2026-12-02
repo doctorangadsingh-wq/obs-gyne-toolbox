@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obstetric history &amp; dating</title>
+<style>
+:root{--bg:#eef2f5;--card:#fff;--tx:#13202b;--mu:#5a6977;--ac:#0a6c80;--acb:#dff1f4;--bd:#cfd8df;--wa:#8a4b05;--wab:#fdf0d5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161c;--card:#17222b;--tx:#e8eef3;--mu:#97a6b3;--ac:#4cc3d9;--acb:#12323a;--bd:#2b3a46;--wa:#f2c46d;--wab:#3a2c10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161c;--card:#17222b;--tx:#e8eef3;--mu:#97a6b3;--ac:#4cc3d9;--acb:#12323a;--bd:#2b3a46;--wa:#f2c46d;--wab:#3a2c10;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:15px;color:var(--mu);font-weight:600;margin:6px 2px 10px}
+.bar{height:5px;background:var(--bd);border-radius:3px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac);transition:width .25s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+h2{font-size:22px;line-height:1.25;margin:0 0 6px}
+.ask{color:var(--mu);font-style:italic;margin:0 0 14px;font-size:15px}
+.yn{display:flex;gap:10px;margin:10px 0}.yn button{flex:1}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{border:1.5px solid var(--bd);background:var(--card);border-radius:10px;padding:13px 14px;cursor:pointer;min-height:48px}
+button.on{border-color:var(--ac);background:var(--acb);font-weight:600}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p{color:#06242b}}
+button.g{background:none}
+button.x{min-height:0;padding:4px 10px;font-size:14px;color:var(--mu)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.nav{display:flex;gap:10px;margin-top:14px}.nav button{flex:1}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 0}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ent{border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center}
+.big{font-size:34px;font-weight:700;letter-spacing:.5px;margin:4px 0}
+.sub{color:var(--mu);font-size:14px}
+.sec{border-top:1px solid var(--bd);margin-top:16px;padding-top:14px}
+.warn{background:var(--wab);color:var(--wa);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px}
+ul{margin:6px 0;padding-left:20px}
+textarea{height:170px;font-size:14px;resize:vertical}
+</style></head><body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const OUT=[['live','Baby born alive'],['still','Stillbirth (24+ weeks)'],['mc','Miscarriage'],['top','Termination'],['ect','Ectopic pregnancy'],['molar','Molar pregnancy']];
+const OL=Object.fromEntries(OUT),MODES=['','Vaginal','Instrumental','Elective C-section','Emergency C-section'];
+const S={step:0,preg:null,prevAny:null,hist:[],lmpKnown:null,lmp:'',cycle:28,unrel:false,scan:null,scanDate:'',sw:'',sd:'0',today:new Date().toLocaleDateString('en-CA')};
+const D=s=>new Date(s+'T00:00:00Z'),diff=(a,b)=>Math.round((a-b)/864e5),add=(d,n)=>new Date(d.getTime()+n*864e5);
+const fd=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const gw=g=>Math.floor(g/7)+'+'+(g%7);
+const steps=()=>['preg','hist',...(S.preg?['lmp','scan']:[]),'sum'];
+function set(k,v){S[k]=v;if(k=='prevAny'&&v&&!S.hist.length)addH();render()}
+function addH(){S.hist.push({out:'live',wk:'40',n:'1',mode:'',yr:''});}
+function H(i,k,v,r){S.hist[i][k]=v;if(r)render()}
+function delH(i){S.hist.splice(i,1);if(!S.hist.length)S.prevAny=false;render()}
+function go(n){S.step=Math.max(0,Math.min(steps().length-1,S.step+n));render();scrollTo(0,0)}
+function reset(){location.reload()}
+const yn=k=>`<div class="yn"><button class="${S[k]===true?'on':''}" onclick="set('${k}',true)">Yes</button><button class="${S[k]===false?'on':''}" onclick="set('${k}',false)">No</button></div>`;
+const hd=(t,a)=>`<h2>${t}</h2><p class="ask">${a}</p>`;
+
+function gp(){
+  const born=[],loss=[];
+  S.hist.forEach(e=>{const w=+e.wk||40;((e.out=='live'||e.out=='still')&&w>=24?born:loss).push(e)});
+  const G=S.hist.length+(S.preg?1:0);
+  const T=born.filter(e=>(+e.wk||40)>=37).length,P=born.length-T;
+  const L=born.filter(e=>e.out=='live').reduce((a,e)=>a+(+e.n||1),0);
+  const c=o=>S.hist.filter(e=>e.out==o).length;
+  const lateLoss=S.hist.filter(e=>(e.out=='live'||e.out=='still')&&(+e.wk||40)<24).length;
+  return{G,born:born.length,loss:loss.length,T,P,A:loss.length,L,c,lateLoss,
+    uk:`G${G} P${born.length}+${loss.length}`,us:`G${G} T${T} P${P} A${loss.length} L${L}`,
+    missingWk:S.hist.some(e=>(e.out=='live'||e.out=='still')&&!e.wk)}
+}
+
+function dating(){
+  const w=[],t=D(S.today),o={w};
+  if(!S.preg)return o;
+  const cyc=+S.cycle||28;let gl=null,gs=null;
+  if(S.lmpKnown&&S.lmp){const l=D(S.lmp);o.edL=add(l,280+cyc-28);gl=diff(t,l)-(cyc-28);o.gl=gl;o.lmpD=l;
+    if(l>t)w.push('LMP is after the assessment date: check the date.')}
+  if(S.scan&&S.scanDate&&S.sw!==''){const sd=D(S.scanDate),ga=(+S.sw)*7+(+S.sd||0);
+    o.edS=add(sd,280-ga);gs=ga+diff(t,sd);o.gs=gs;o.scanGA=ga;o.scanD=sd;
+    if(sd>t)w.push('Scan date is after the assessment date.');
+    if(ga>97)w.push('Scan GA is over 13+6, so CRL dating is not valid. Use head circumference and follow local policy.');
+    if(ga<49)w.push('Scan is before 7+0 weeks, so a repeat scan may be needed to confirm dating.')}
+  let use=null,why='';
+  if(gl!==null&&gs!==null){
+    const lAtScan=diff(o.scanD,o.lmpD)-(cyc-28),dis=Math.abs(lAtScan-o.scanGA);o.dis=dis;
+    const th=o.scanGA<63?5:7;
+    if(o.scanGA>97){use='L';why='Scan outside CRL range, so LMP kept pending local guidance.'}
+    else if(S.unrel){use='S';why='LMP unreliable (contraception, breastfeeding or irregular cycles), so scan used.'}
+    else if(dis>th){use='S';why=`Scan differs from LMP by ${dis} days (more than ${th}), so redated by scan.`}
+    else{use='L';why=`Scan within ${th} days of LMP (difference ${dis} days), so LMP dates kept.`}
+  }else if(gs!==null){use='S';why='Dated by early scan (no usable LMP).'}
+  else if(gl!==null){use='L';why='Dated by LMP only. No early scan recorded.';if(S.unrel)w.push('LMP flagged as unreliable. An early dating scan is advised.')}
+  if(use){o.use=use;o.ga=use=='S'?gs:gl;o.edd=use=='S'?o.edS:o.edL;o.why=why;
+    if(o.ga<0)w.push('Gestational age is negative: check the dates.');
+    if(o.ga>294)w.push('Gestational age is over 42+0: check the dates.')}
+  return o
+}
+
+function summary(){
+  const g=gp(),d=dating(),L=[];
+  L.push(`Obstetric history: ${g.uk}`+(S.preg?' (including current pregnancy)':''));
+  L.push(`US style: ${g.us}`);
+  S.hist.forEach((e,i)=>{const b=(e.out=='live'||e.out=='still');
+    L.push(`${i+1}. ${e.yr?e.yr+': ':''}${OL[e.out]}${b?`, ${e.wk||'?'} weeks`+(+e.n>1?`, ${e.n} babies`:'')+(e.mode?`, ${e.mode.toLowerCase()}`:''):''}`)});
+  if(S.preg&&d.ga!==undefined){
+    L.push(`Current pregnancy: ${gw(d.ga)} weeks on ${fd(D(S.today))}, EDD ${fd(d.edd)}`);
+    L.push(`Dating basis: ${d.use=='S'?'early scan':'LMP'}. ${d.why}`);
+    if(d.edL)L.push(`LMP ${fd(d.lmpD)} (cycle ${+S.cycle||28} days), EDD by LMP ${fd(d.edL)}`);
+    if(d.edS)L.push(`Scan ${fd(d.scanD)} at ${gw(d.scanGA)}, EDD by scan ${fd(d.edS)}`)}
+  return L.join('\n')
+}
+
+function render(){
+  const st=steps(),k=st[S.step],n=st.length;let b='';
+  if(k=='preg')b=hd('Are you pregnant now?','Ask: “Is there a chance you are pregnant at the moment, or have you had a positive test?”')+yn('preg');
+  if(k=='hist'){
+    b=hd('Any previous pregnancies?','Ask: “Have you been pregnant before? Include miscarriages, terminations, pregnancies outside the womb and any births.”')+yn('prevAny');
+    if(S.prevAny)b+=S.hist.map((e,i)=>{const bi=e.out=='live'||e.out=='still';return`<div class="ent"><div class="row"><b>Pregnancy ${i+1}</b><button class="x" onclick="delH(${i})">Remove</button></div>
+<label>What happened?<select onchange="H(${i},'out',this.value,1)">${OUT.map(([v,l])=>`<option value="${v}"${e.out==v?' selected':''}>${l}</option>`).join('')}</select></label>
+${bi?`<div class="two"><label>Weeks at birth<input type="number" inputmode="numeric" min="14" max="45" value="${e.wk}" oninput="H(${i},'wk',this.value)"></label><label>Babies<input type="number" inputmode="numeric" min="1" max="4" value="${e.n}" oninput="H(${i},'n',this.value)"></label></div>
+<label>How was the baby born?<select onchange="H(${i},'mode',this.value)">${MODES.map(m=>`<option${e.mode==m?' selected':''}>${m}</option>`).join('')}</select></label>`:''}
+<label>Year (optional)<input type="number" inputmode="numeric" placeholder="e.g. 2019" value="${e.yr}" oninput="H(${i},'yr',this.value)"></label></div>`}).join('')+`<button style="width:100%" onclick="addH();render()">Add another pregnancy</button>`;
+  }
+  if(k=='lmp'){
+    b=hd('Last menstrual period','Ask: “When did your last period start? The first day of the bleed.”')+`<div class="yn"><button class="${S.lmpKnown===true?'on':''}" onclick="set('lmpKnown',true)">Knows date</button><button class="${S.lmpKnown===false?'on':''}" onclick="set('lmpKnown',false)">Not sure</button></div>`;
+    if(S.lmpKnown)b+=`<label>First day of LMP<input type="date" value="${S.lmp}" onchange="S.lmp=this.value"></label>
+<label>Usual cycle length in days<input type="number" inputmode="numeric" min="21" max="45" value="${S.cycle}" oninput="S.cycle=this.value"></label>
+<p class="ask" style="margin-top:14px">Ask: “Were you on the pill, implant, coil or injection, breastfeeding, or having irregular periods when you conceived?”</p>${yn2('unrel')}`;
+  }
+  if(k=='scan'){
+    b=hd('Early dating scan','Ask: “Have you had an ultrasound scan in early pregnancy to check how far along you are?”')+yn('scan');
+    if(S.scan)b+=`<label>Date of scan<input type="date" value="${S.scanDate}" onchange="S.scanDate=this.value"></label>
+<div class="two"><label>Gestation weeks<input type="number" inputmode="numeric" min="5" max="20" value="${S.sw}" oninput="S.sw=this.value"></label><label>Plus days<input type="number" inputmode="numeric" min="0" max="6" value="${S.sd}" oninput="S.sd=this.value"></label></div><p class="sub">Use the crown–rump length gestation from the scan report.</p>`;
+  }
+  if(k=='sum'){
+    const g=gp(),d=dating(),tx=summary();
+    b=`<div class="sub">Gravidity and parity</div><div class="big">${g.uk}</div><div class="sub">${g.us}</div>`;
+    if(g.lateLoss)b+=`<div class="warn">${g.lateLoss} birth entry under 24 weeks counted as a loss.</div>`;
+    b+=`<ul class="sub">${[['Live births',g.c('live')-S.hist.filter(e=>e.out=='live'&&(+e.wk||40)<24).length],['Stillbirths',g.c('still')],['Miscarriages',g.c('mc')+g.lateLoss],['Terminations',g.c('top')],['Ectopics',g.c('ect')],['Molar',g.c('molar')]].filter(x=>x[1]>0).map(x=>`<li>${x[0]}: ${x[1]}</li>`).join('')||'<li>No previous pregnancies</li>'}</ul>`;
+    if(S.preg){
+      b+=`<div class="sec"><div class="sub">Gestational age on</div><label style="margin:0"><input type="date" value="${S.today}" onchange="S.today=this.value;render()"></label>`;
+      if(d.ga!==undefined)b+=`<div class="big">${gw(d.ga)} weeks</div><div><b>EDD ${fd(d.edd)}</b></div><div class="sub">${d.ga<98?'First':d.ga<196?'Second':'Third'} trimester. ${d.why}</div>`+(d.edL&&d.edS?`<div class="sub">EDD by LMP ${fd(d.edL)}. EDD by scan ${fd(d.edS)}.</div>`:'');
+      else b+=`<div class="warn">No LMP or scan dates entered. Go back to add a date.</div>`;
+      b+=d.w.map(x=>`<div class="warn">${x}</div>`).join('')+`</div>`;
+    }
+    b+=`<div class="sec"><label style="margin:0">Copy into notes<textarea id="tx" readonly>${tx}</textarea></label><button class="p" style="width:100%;margin-top:8px" onclick="cp()">Copy</button><p class="sub">Parity counts births from 24 weeks, with twins counted once. The + figure covers miscarriage, termination, ectopic and molar. Dating rules follow NICE: scan overrides LMP if over 5 days different before 9+0, or over 7 days from 9+0 to 13+6. Always check against local policy.</p></div>`;
+  }
+  $('#app').innerHTML=`<h1>Obstetric history and dating</h1><div class="bar"><i style="width:${(S.step+1)/n*100}%"></i></div><div class="card">${b}</div><div class="nav">${S.step?'<button class="g" onclick="go(-1)">Back</button>':''}${k!='sum'?'<button class="p" onclick="go(1)">Next</button>':'<button class="g" onclick="reset()">Start over</button>'}</div>`;
+}
+function yn2(k){return`<div class="yn"><button class="${S[k]===true?'on':''}" onclick="set('${k}',true)">Yes</button><button class="${S[k]===false?'on':''}" onclick="set('${k}',false)">No</button></div>`}
+function cp(){const t=$('#tx');t.select();try{navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(_){}}}
+render();
+</script></body></html>
